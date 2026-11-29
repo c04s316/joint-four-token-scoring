@@ -1,10 +1,12 @@
 # Joint Four-Token Scoring for Low-Rate Visual Token Transmission
 
-This repository implements the paper's **FlexTok evaluation on CLIC**. Given an image and a fixed packet budget, the sender chooses which groups of four visual tokens to transmit. The receiver reconstructs the image from the serialized packet using a frozen FlexTok decoder. The experiment asks whether scoring four tokens together improves the choice over summing their individual gains, and how much computation that choice costs the sender.
+This repository contains the FlexTok experiments for *Joint Four-Token Scoring for Low-Rate Visual Token Transmission*. The sender selects visual-token positions under a bit and decoder-query budget. A frozen FlexTok receiver reconstructs the image using the values and positions in the transmitted packet.
 
-The release contains the evaluation code. You supply the original images and retrieve the public model weights during setup. The commands below generate the packets, reconstructions, measurements, table and figure on your machine. The paper's original DIV2K spatial-selector implementation is outside the scope of this release.
+For the cross-dataset study, follow the [unified DIV2K and CLIC experiment guide](unified_study/README.md). It covers fixed numerical settings, multiple seeds, matched-query prefix exchanges, group sizes 1/2/4/8, the MSE control, and standalone latency measurements. The [sampling and measurement protocol](unified_study/PROTOCOL.md) gives the design and packet accounting.
 
-**中文速览**　本仓库对应论文的 FlexTok / CLIC 四策略实验。按下文第 1–3 步配置环境、准备 41 张验证图像并完成预检，再依次运行第 4 步中的两轮实验。第一轮比较联合评分、加和评分和官方前缀；第二轮测试前缀局部替换，并在同一轮复测官方前缀耗时。第 5 步从本地运行记录生成四策略对比表和重建示例图。数据、权重和实验结果均由使用者在本地准备或生成。
+The instructions below reproduce the earlier four-policy CLIC evaluation and its 9-query prefix-swap control. Supply the images and retrieve the public model weights during setup. The programs write packets, logs and figures to local output directories. The original DIV2K spatial-selector implementation follows a separate code path.
+
+**中文速览**　统一复验使用相同的 FlexTok 接收端和评分器比较 DIV2K 与 CLIC。分组、不同搜索预算、多随机种子及发送耗时的运行与核查命令见[统一实验说明](unified_study/README.md)。下列步骤对应早期 CLIC 四策略实验。仓库提供代码和运行文档，图像和权重在本地准备。
 
 ## What the four policies do
 

@@ -8,3 +8,8 @@
 !/runtime/model_loader.py
 !/runtime/check_public_models.py
 !/runtime/fetch_weights.py
+!/unified_study/
+/unified_study/*
+!/unified_study/*.py
+!/unified_study/README.md
+!/unified_study/PROTOCOL.md

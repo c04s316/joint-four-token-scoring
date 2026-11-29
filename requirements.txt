@@ -16,3 +16,4 @@ safetensors==0.8.0
 huggingface-hub==0.36.2
 requests
 reportlab
+matplotlib==3.11.1
