@@ -27,6 +27,7 @@ def main(args):
         add("support/"+name,support/name)
     original=args.legacy_clic or support/"runs/clic"
     add("archived_clic/frozen_run.json",original/"frozen_run.json")
+    add("archived_clic/endpoints.csv",original/"endpoints.csv")
     original_swaps=args.legacy_swaps or support/"runs/prefix_local9"
     add("archived_swaps/frozen_run.json",original_swaps/"frozen_run.json")
     for d in sorted(original.iterdir()):

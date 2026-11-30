@@ -99,6 +99,7 @@ To include the 41-image archived comparison when starting from code alone, first
 ```sh
 python unified_study/audit_study.py runs/unified --legacy-clic runs/base --legacy-swaps runs/local --final --output runs/unified/verification.json
 python unified_study/analyze.py runs/unified/results runs/unified_analysis --timing-file runs/unified/timing --archived-clic runs/base
+python unified_study/exact_primary_bootstrap.py runs/unified --output runs/unified_analysis/exact_primary_bootstrap.json
 python unified_study/render_tables.py runs/unified_analysis runs/unified_tables --require-complete
 ```
 
@@ -108,9 +109,14 @@ For a reviewer working from the unpacked supplement, these CPU commands use the 
 python -m pip install numpy matplotlib
 python support/unified_study/audit_study.py run --legacy-clic archived_clic --legacy-swaps archived_swaps --final --output rechecked/verification.json
 python support/unified_study/analyze.py run/results rechecked/analysis --timing-file run/timing --archived-clic archived_clic
+python support/unified_study/exact_primary_bootstrap.py run --output rechecked/analysis/exact_primary_bootstrap.json
+python support/unified_study/summarize_mechanism.py run/mechanism rechecked/analysis
+python support/unified_study/summarize_timing_load.py run rechecked/analysis
 python support/unified_study/render_tables.py rechecked/analysis rechecked/tables --require-complete
 ```
 
 Give `analyze.py` the separate `results/` and `timing/` directories so independently timed repeats do not double-count quality endpoints. Its outputs include per-image/per-seed measurements, paired contrasts and intervals, a precision-by-policy contrast, the archive certificate, timing tables and `rate_quality_compute.pdf`. Positive paired effects favor the named reference policy. The default 95% intervals average the paired seed differences within each image and then resample images 20,000 times. The independent units for inference are images.
 
 At the primary rate, `precision_quartet_changes.csv` counts selected quartets replaced between BF16 and FP32 for each policy on each matched image and seed. `primary_selection_stability` in `analysis.json` counts strict reversals of the lower-loss policy across seeds or precision modes. A tie alone does not count as a reversal.
+
+The primary-rate interval check enumerates every eight-image resample, weighting each distinct count vector by its multinomial multiplicity. Compare `exact_primary_bootstrap.json` with the primary 1088-bit intervals in `analysis.json` to check sensitivity to Monte Carlo sampling.

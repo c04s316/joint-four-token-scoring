@@ -15,6 +15,7 @@ def main(args):
     jobs=[
         ["audit_study.py",root,"--final","--weights","--legacy-clic",args.legacy_clic,"--legacy-swaps",args.legacy_swaps,"--output",root/"final_integrity.json"],
         ["analyze.py",root/"results",out,"--archived-clic",args.legacy_clic,"--timing-file",root/"timing"],
+        ["exact_primary_bootstrap.py",root,"--output",out/"exact_primary_bootstrap.json"],
         ["summarize_mechanism.py",root/"mechanism",out],
         ["summarize_timing_load.py",root,out],
         ["render_tables.py",out,out/"tex","--require-complete"],

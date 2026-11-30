@@ -7,7 +7,8 @@ import numpy as np
 
 
 def main(root,output):
-    logs=[json.loads(p.read_bytes()) for p in (root/"timing").rglob("*.json")]
+    paths=sorted((root/"timing").rglob("*.json"), key=lambda p:p.as_posix())
+    logs=[json.loads(p.read_bytes()) for p in paths]
     if len(logs)!=64:
         raise ValueError("Expected eight methods on each of eight images")
     with (root/"timing_telemetry.csv").open(encoding="utf8",newline="") as f:

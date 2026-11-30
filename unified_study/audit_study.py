@@ -672,6 +672,9 @@ def package_checks(path, image_hashes):
     with zipfile.ZipFile(path) as archive:
         names=archive.namelist()
         need(archive.testzip() is None and len(names)==len(set(names)), "Damaged or duplicate ZIP members")
+        required={"run/manifest.json","archived_clic/frozen_run.json","archived_clic/endpoints.csv",
+                  "archived_swaps/frozen_run.json","support/unified_study/audit_study.py","SHA256SUMS.txt"}
+        need(required.issubset(names), "Missing offline verification inputs: "+str(sorted(required-set(names))))
         for name in names:
             relative=Path(name)
             lower={part.lower() for part in relative.parts}
